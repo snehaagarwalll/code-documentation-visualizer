@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - Code Documentation Visualizer{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Results Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h3 mb-0">
+                    <i class="fas fa-chart-bar me-2 text-primary"></i>
+                    Analysis Results
+                </h1>
+                <div>
+                    <span class="badge bg-info me-2">
+                        {{ source_type.title() }} Analysis
+                    </span>
+                    <a href="{{ url_for('upload') }}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-plus me-1"></i>New Analysis
+                    </a>
+                </div>
+            </div>
+            <p class="text-muted mb-0">Source: {{ source_path }}</p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-1">{{ analysis_data.statistics.total_files }}</h5>
+                            <p class="card-text small opacity-75 mb-0">Total Files</p>
+                        </div>
+                        <div class="ms-3">
+                            <i class="fas fa-file-code fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-1">{{ analysis_data.statistics.total_functions }}</h5>
+                            <p class="card-text small opacity-75 mb-0">Functions</p>
+                        </div>
+                        <div class="ms-3">
+                            <i class="fas fa-function fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-1">{{ analysis_data.statistics.total_classes }}</h5>
+                            <p class="card-text small opacity-75 mb-0">Classes</p>
+                        </div>
+                        <div class="ms-3">
+                            <i class="fas fa-cube fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-1">{{ "%.1f"|format(analysis_data.statistics.average_coverage) }}%</h5>
+                            <p class="card-text small opacity-75 mb-0">Coverage</p>
+                        </div>
+                        <div class="ms-3">
+                            <i class="fas fa-percentage fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <!-- Visualization Panel -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-project-diagram me-2"></i>
+                        Code Structure Visualization
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div id="visualization-container" style="height: 600px;">
+                        <!-- D3.js visualization will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Details Panel -->
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Details
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="details-panel">
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-mouse-pointer fa-2x mb-2"></i>
+                            <p class="mb-0">Click on a node to view details</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Store data for JavaScript -->
+<script>
+    window.analysisData = {{ analysis_data.visualization_data | tojson }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/visualizer.js') }}"></script>
+<script>
+    // Initialize the visualization when the page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.analysisData && window.analysisData.nodes) {
+            initializeVisualization(window.analysisData);
+        } else {
+            console.error('No visualization data available');
+        }
+    });
+</script>
+{% endblock %}

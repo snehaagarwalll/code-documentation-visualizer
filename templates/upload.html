@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Code - Code Documentation Visualizer{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Page Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-upload me-3 text-primary"></i>
+                    Upload Your Code
+                </h1>
+                <p class="lead text-muted">
+                    Choose Python files to analyze or provide a directory path for comprehensive analysis
+                </p>
+            </div>
+
+            <!-- Upload Methods -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="card border-primary h-100">
+                        <div class="card-header bg-primary text-white text-center">
+                            <h5 class="mb-0">
+                                <i class="fas fa-file-upload me-2"></i>Upload Files
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form action="{{ url_for('analyze_code') }}" method="post" 
+                                  enctype="multipart/form-data" id="fileUploadForm">
+                                <div class="mb-3">
+                                    <label for="files" class="form-label">Select Python Files</label>
+                                    <input type="file" class="form-control" name="files" id="files" 
+                                           multiple accept=".py,.txt" required>
+                                    <div class="form-text">
+                                        Select one or more Python (.py) files to analyze
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-chart-line me-2"></i>Analyze Files
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card border-success h-100">
+                        <div class="card-header bg-success text-white text-center">
+                            <h5 class="mb-0">
+                                <i class="fas fa-folder me-2"></i>Directory Path
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form action="{{ url_for('analyze_code') }}" method="post" id="directoryForm">
+                                <div class="mb-3">
+                                    <label for="directory_path" class="form-label">Project Directory Path</label>
+                                    <input type="text" class="form-control" name="directory_path" 
+                                           id="directory_path" placeholder="/path/to/your/project">
+                                    <div class="form-text">
+                                        Enter the full path to your Python project directory
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-folder-open me-2"></i>Analyze Directory
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Demo -->
+            <div class="card bg-light border-0 mb-5">
+                <div class="card-body text-center p-4">
+                    <h5 class="card-title">
+                        <i class="fas fa-eye me-2 text-info"></i>
+                        Try a Quick Demo
+                    </h5>
+                    <p class="card-text text-muted mb-3">
+                        Want to see how it works? Analyze our sample code to explore the features.
+                    </p>
+                    <a href="{{ url_for('analyze_sample') }}" class="btn btn-info">
+                        <i class="fas fa-play me-2"></i>View Sample Analysis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

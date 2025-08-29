@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Code Documentation Visualizer{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-4 fw-bold mb-3">
+                <i class="fas fa-chart-network me-3 text-primary"></i>
+                Code Documentation Visualizer
+            </h1>
+            <p class="lead mb-4">
+                Transform your Python code into beautiful, interactive visualizations. 
+                Analyze documentation coverage, explore code structure, and identify improvement opportunities.
+            </p>
+            <div class="d-flex gap-3">
+                <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-upload me-2"></i>Upload Your Code
+                </a>
+                <a href="{{ url_for('analyze_sample') }}" class="btn btn-outline-secondary btn-lg">
+                    <i class="fas fa-eye me-2"></i>View Sample
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-4 text-center">
+            <div class="feature-icon-large">
+                <i class="fas fa-project-diagram fa-8x text-primary opacity-75"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-search fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Code Analysis</h5>
+                    <p class="card-text text-muted">
+                        Deep analysis of Python code structure including functions, classes, 
+                        methods, and their relationships.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-chart-pie fa-3x text-success"></i>
+                    </div>
+                    <h5 class="card-title">Documentation Coverage</h5>
+                    <p class="card-text text-muted">
+                        Track documentation coverage with detailed metrics and 
+                        identify undocumented functions and classes.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-sitemap fa-3x text-info"></i>
+                    </div>
+                    <h5 class="card-title">Interactive Visualization</h5>
+                    <p class="card-text text-muted">
+                        Explore your codebase with interactive D3.js visualizations 
+                        that reveal code structure and dependencies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row">
+        <div class="col-12 text-center">
+            <div class="card border-primary">
+                <div class="card-body p-5">
+                    <h3 class="mb-3">Ready to Visualize Your Code?</h3>
+                    <p class="lead text-muted mb-4">
+                        Start analyzing your Python projects today and discover insights about your code structure and documentation.
+                    </p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ url_for('upload') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-rocket me-2"></i>Get Started Now
+                        </a>
+                        <a href="https://github.com/snehaagarwalll/code-documentation-visualizer" 
+                           class="btn btn-outline-primary btn-lg" target="_blank">
+                            <i class="fab fa-github me-2"></i>View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
